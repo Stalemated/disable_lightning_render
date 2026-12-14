@@ -1,6 +1,6 @@
 # Disable Lightning Render
 
-A small client-side mod that stops lightning bolts from being rendered. The bolt still strikes, sets fires, makes its sound, and the sky still flashes, it's just that don't see the bolt itself.
+A small client-side mod that stops lightning bolts from being rendered. The bolt still strikes, sets fires, makes its sound, and the sky still flashes, you just don't see the bolt itself.
 
 Works on any server.
 
@@ -8,7 +8,7 @@ Works on any server.
 
 Disable Lightning Render works on its own, with no dependencies. Out of the box, lightning is always hidden.
 
-If [S-Lib](https://github.com/Stalemated/s-lib) 4.0.0 or newer is installed, you also get a setting to turn the mod on and off:
+If [S-Lib](https://github.com/Stalemated/s-lib) 4.1.0 or newer is installed, you also get a setting to turn the mod on and off:
 
 - Located in `config/disable_lightning_render.json5` as `hideLightning`.
 - With [YACL](https://github.com/isXander/YetAnotherConfigLib) installed too, the config button in the mod list opens a config screen with a Hide Lightning toggle. 
@@ -16,7 +16,7 @@ If [S-Lib](https://github.com/Stalemated/s-lib) 4.0.0 or newer is installed, you
 
 ## Versions
 
-Each file covers a range of Minecraft versions, and its name ends with that range (for example `1.0.0+1.20-1.21.11`). Find your Minecraft version on the left; the cell under your loader is the file to download.
+Each file covers a range of Minecraft versions, and its name ends with that range (for example `1.1.0+1.20-1.21.11`). Find your Minecraft version on the left; the cell under your loader is the file to download.
 
 | Minecraft        | Fabric       | Forge       | NeoForge      |
 |------------------|--------------|-------------|---------------|
@@ -29,9 +29,9 @@ Each file covers a range of Minecraft versions, and its name ends with that rang
 
 ## Building
 
-Building needs JDK 25 and S-Lib in your mavenLocal, or set `slibLocal=false` in `gradle.properties` to pull from Modrinth's Maven. 
+Building needs JDK 25. S-Lib comes from Modrinth's Maven. 
 
-If going the first route, publish S-Lib first with `./gradlew publishToMavenLocal` in the [S-Lib repository](https://github.com/Stalemated/s-lib).
+To build against a local S-Lib instead, publish it with `./gradlew publishToMavenLocal` in the [S-Lib repository](https://github.com/Stalemated/s-lib) and add `slibLocal=true` to your `gradle.properties`.
 
 ```bash
 ./gradlew build

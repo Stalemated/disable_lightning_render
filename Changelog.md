@@ -1,5 +1,10 @@
 # Disable Lightning Render
 
+## 1.1.0
+
+- DLR's config now needs S-Lib 4.1.0+; otherwise, lightning is always hidden
+- Forge and NeoForge: the mod's dependencies are now marked as client side, and on Forge the mod is flagged as client side only
+
 ## 1.0.0
 
 **Initial release!**
