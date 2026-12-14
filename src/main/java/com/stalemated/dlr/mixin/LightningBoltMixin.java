@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class LightningBoltMixin {
 
     @Inject(method = "shouldRenderAtSqrDistance", at = @At("HEAD"), cancellable = true)
-    private void disableLightningRender(double d, CallbackInfoReturnable<Boolean> cir) {
+    private void disable_lightning_render$hideLightning(double d, CallbackInfoReturnable<Boolean> cir) {
         if (DisableLightningRender.hidden()) cir.setReturnValue(false);
     }
 }
