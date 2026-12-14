@@ -5,6 +5,7 @@ val loader = sc.current.project.substringAfter('-')
 val minecraft = sc.current.version
 val slibVersion = sc.properties.get<String>("deps.slib")
 val yacl = "dev.isxander:yet-another-config-lib:${sc.properties.get<String>("deps.yacl")}-$loader"
+val jankson = "blue.endless:jankson:${sc.properties.get<String>("deps.jankson")}"
 val slibLocal = flag("slibLocal")
 val withSlib = !flag("noSlib")
 val withYacl = withSlib && !flag("noYacl")
@@ -17,8 +18,24 @@ val loaderConfigurations = mapOf(
     "neoforge" to LoaderConfigurations("compileOnly", "runtimeOnly"),
 )
 
+fun remappedTestRuntimeOnly(): String {
+    val remapped = extensions.getByName("obfuscation").withGroovyBuilder {
+        "createRemappingConfiguration"(configurations.getByName("testRuntimeOnly"))
+    } as Configuration
+    return remapped.name
+}
+
+val slibTestRuntime: Map<String, () -> String> = mapOf(
+    "forge" to ::remappedTestRuntimeOnly,
+    "neoforge" to { "testRuntimeOnly" },
+)
+
 val devMods: Map<String, () -> String> = mapOf(
     "fabric" to { "com.terraformersmc:modmenu:${sc.properties.get<String>("deps.modmenu")}" },
+)
+
+val janksonDevRuntime: Map<String, String> = mapOf(
+    "fabric" to "localRuntime",
 )
 
 val loaderConfiguration = requireNotNull(loaderConfigurations[loader]) {
@@ -56,12 +73,20 @@ repositories {
 dependencies {
     add(loaderConfiguration.compileOnly, slib)
     add(loaderConfiguration.compileOnly, yacl)
+    slibTestRuntime[loader]?.let {
+        val testRuntime = it()
+        add(testRuntime, slib)
+        add(testRuntime, yacl)
+    }
 
     if (withSlib) {
         add(loaderConfiguration.runtimeOnly, slib)
+        janksonDevRuntime[loader]?.let { add(it, jankson) }
     }
     if (withYacl) {
         add(loaderConfiguration.runtimeOnly, yacl)
         devMods[loader]?.let { add(loaderConfiguration.runtimeOnly, it()) { isTransitive = false } }
     }
+
+    add("testRuntimeOnly", jankson)
 }
