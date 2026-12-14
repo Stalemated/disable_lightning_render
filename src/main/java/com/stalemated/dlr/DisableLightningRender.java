@@ -37,7 +37,7 @@ implements ClientModInitializer
     public static final String MOD_ID = "disable_lightning_render";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
     private static final String SLIB_ID = "s_lib";
-    private static final String SLIB_MINIMUM_VERSION = "4.0.0";
+    private static final String SLIB_MINIMUM_VERSION = "4.1.0";
     private static volatile BooleanSupplier hidden = () -> true;
 
     //? if fabric {
